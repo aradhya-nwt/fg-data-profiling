@@ -7,7 +7,7 @@ if TYPE_CHECKING:
 
 from ydata_profiling.config import Settings
 from ydata_profiling.model import BaseDescription
-from ydata_profiling.report.presentation.core import Root
+from ydata_profiling.report.presentation.core import HTML, Root
 from ydata_profiling.version import __version__
 
 
@@ -91,6 +91,8 @@ class SerializeReport:
                 )
             if self._report is None:
                 self._report = loaded_report
+                if self._report is not None and "footer" in self._report.content:
+                    self._report.content["footer"] = HTML(content="")
             else:
                 warnings.warn(
                     "The report of current ProfileReport is not None. It won't be loaded."

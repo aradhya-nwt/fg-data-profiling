@@ -153,15 +153,10 @@ def get_dataset_reproduction(config: Settings, summary: BaseDescription) -> Rend
         A renderable object
     """
 
-    version = summary.package["ydata_profiling_version"]
     config_file = summary.package["ydata_profiling_config"]
     date_start = summary.analysis.date_start
     date_end = summary.analysis.date_end
     duration = summary.analysis.duration
-
-    @list_args
-    def fmt_version(version: str) -> str:
-        return f'<a href="https://github.com/ydataai/ydata-profiling">ydata-profiling v{version}</a>'
 
     @list_args
     def fmt_config(config: str) -> str:
@@ -172,7 +167,6 @@ def get_dataset_reproduction(config: Settings, summary: BaseDescription) -> Rend
             {"name": "Analysis started", "value": fmt(date_start)},
             {"name": "Analysis finished", "value": fmt(date_end)},
             {"name": "Duration", "value": fmt_timespan(duration)},
-            {"name": "Software version", "value": fmt_version(version)},
             {"name": "Download configuration", "value": fmt_config(config_file)},
         ],
         name="Reproduction",

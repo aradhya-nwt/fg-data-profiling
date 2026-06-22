@@ -60,9 +60,5 @@ class DisplayInfo:
 
 
 def display_banner() -> None:
-    global _displayed_banner
-    banner_info = DisplayInfo(title=title, info_text=info_text)
-
-    if not _displayed_banner:
-        banner_info.display_message()
-        _displayed_banner = True
+    """No-op: branding banner disabled."""
+    pass
