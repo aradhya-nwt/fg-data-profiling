@@ -10,5 +10,8 @@ class HTMLRoot(Root):
         ]
 
         return templates.template("report.html").render(
-            **self.content, nav_items=nav_items, **kwargs
+            body=self.content["body"],
+            style=self.content["style"],
+            nav_items=nav_items,
+            **kwargs
         )
